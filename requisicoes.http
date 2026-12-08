@@ -1,0 +1,35 @@
+### Listar livros
+GET http://localhost:8080/api/livros
+
+### Cadastrar livro
+POST http://localhost:8080/api/livros
+Content-Type: application/json
+
+{ "titulo": "O Menino Maluquinho", "autor": "Ziraldo", "anoPublicacao": 1980 }
+
+### Editar livro (troque o id)
+PUT http://localhost:8080/api/livros/COLE-O-ID-AQUI
+Content-Type: application/json
+
+{ "titulo": "O Menino Maluquinho", "autor": "Ziraldo", "anoPublicacao": 1980 }
+
+### Excluir livro
+DELETE http://localhost:8080/api/livros/COLE-O-ID-AQUI
+
+### Listar empréstimos
+GET http://localhost:8080/api/emprestimos
+
+### Emprestar (o ms-emprestimo consulta o ms-livro via OpenFeign)
+POST http://localhost:8080/api/emprestimos
+Content-Type: application/json
+
+{ "livroId": "COLE-O-ID-DO-LIVRO", "nomeLeitor": "Ana", "dataDevolucao": "2026-12-31" }
+
+### Editar empréstimo (se trocar de livro, consulta a disponibilidade do novo)
+PUT http://localhost:8080/api/emprestimos/COLE-O-ID-AQUI
+Content-Type: application/json
+
+{ "livroId": "COLE-O-ID-DO-LIVRO", "nomeLeitor": "Ana Maria", "dataDevolucao": "2026-12-31" }
+
+### Devolver (excluir empréstimo -> livro volta a ficar disponível)
+DELETE http://localhost:8080/api/emprestimos/COLE-O-ID-AQUI

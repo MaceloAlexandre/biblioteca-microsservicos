@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca do Bosque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect x=%224%22 y=%224%22 width=%228%22 height=%2224%22 rx=%221%22 fill=%22%236f9fc0%22/><rect x=%2213%22 y=%227%22 width=%227%22 height=%2221%22 rx=%221%22 fill=%22%23c76b5a%22/><rect x=%2221%22 y=%225%22 width=%227%22 height=%2223%22 rx=%221%22 fill=%22%237ea56b%22/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ceu" aria-hidden="true">
+    <div class="nuvem n1"></div>
+    <div class="nuvem n2"></div>
+    <div class="nuvem n3"></div>
+    <div class="folhas"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="colinas" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path d="M0 150 C 240 60 420 70 640 130 S 1100 40 1440 110 L1440 260 L0 260 Z" fill="#9cc58a"/>
+      <path d="M0 200 C 300 130 520 170 760 190 S 1200 140 1440 180 L1440 260 L0 260 Z" fill="#7eae6c"/>
+      <path d="M0 235 C 360 205 700 230 1000 222 S 1300 215 1440 228 L1440 260 L0 260 Z" fill="#5f9456"/>
+    </svg>
+  </div>
+
+  <header class="topo">
+    <div>
+      <h1>Biblioteca do Bosque</h1>
+      <p class="subtitulo">um cantinho tranquilo para pegar livros emprestados</p>
+    </div>
+    <nav class="acoes">
+      <button class="btn" id="btnNovoLivro">Novo livro</button>
+      <button class="btn btn-verde" id="btnNovoEmprestimo">Emprestar livro</button>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section class="estante-area" aria-labelledby="tituloEstante">
+      <h2 id="tituloEstante" class="sr-only">Estante de livros</h2>
+      <svg class="gato" viewBox="0 0 120 60" aria-hidden="true">
+        <ellipse cx="62" cy="44" rx="40" ry="16" fill="#e59a4f"/>
+        <path d="M30 40 Q 14 50 26 56 Q 40 58 60 56" fill="none" stroke="#e59a4f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="90" cy="36" r="15" fill="#e59a4f"/>
+        <path d="M79 26 L82 13 L90 23 Z M94 23 L101 13 L102 27 Z" fill="#e59a4f"/>
+        <path d="M84 37 q 3 3 6 0 M94 37 q 3 3 6 0" fill="none" stroke="#5b3a22" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M48 34 q 4 -6 8 0 M60 32 q 4 -6 8 0" fill="none" stroke="#c97a35" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="104" y="18" class="zzz">z</text>
+      </svg>
+      <div class="estante" id="estante"></div>
+      <p class="legenda">Clique em um livro para ver a ficha. Os livros com fita vermelha estão emprestados.</p>
+    </section>
+
+    <aside class="fichario" aria-labelledby="tituloFichas">
+      <h2 id="tituloFichas">Fichas de empréstimo</h2>
+      <div id="listaEmprestimos" class="lista-fichas"></div>
+    </aside>
+  </main>
+  <dialog id="dlgLivro" class="papel">
+    <button class="fechar" data-fechar aria-label="Fechar">&times;</button>
+    <div id="fichaLivro"></div>
+  </dialog>
+  <dialog id="dlgFormLivro" class="papel">
+    <button class="fechar" data-fechar aria-label="Fechar">&times;</button>
+    <form id="formLivro">
+      <h3 id="tituloFormLivro">Novo livro</h3>
+      <label>Título <input name="titulo" required maxlength="150"></label>
+      <label>Autor <input name="autor" required maxlength="100"></label>
+      <label>Ano de publicação <input name="anoPublicacao" type="number" required min="1"></label>
+      <div class="rodape-form">
+        <button type="button" class="btn btn-claro" data-fechar>Cancelar</button>
+        <button class="btn btn-verde">Guardar na estante</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlgFormEmprestimo" class="papel">
+    <button class="fechar" data-fechar aria-label="Fechar">&times;</button>
+    <form id="formEmprestimo">
+      <h3 id="tituloFormEmprestimo">Emprestar livro</h3>
+      <label>Livro <select name="livroId" required></select></label>
+      <label>Nome do leitor <input name="nomeLeitor" required maxlength="100"></label>
+      <label>Devolver até <input name="dataDevolucao" type="date" required></label>
+      <div class="rodape-form">
+        <button type="button" class="btn btn-claro" data-fechar>Cancelar</button>
+        <button class="btn btn-verde">Carimbar ficha</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
