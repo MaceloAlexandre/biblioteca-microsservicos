@@ -50,7 +50,9 @@ public class CargaInicial {
                 livro("Entendendo Algoritmos", "Aditya Bhargava", 2016),
                 livro("Algoritmos: Teoria e Prática", "Thomas H. Cormen et al.", 1990),
                 livro("O Mítico Homem-Mês", "Frederick P. Brooks Jr.", 1975),
-                livro("Engenharia de Software Moderna", "Marco Tulio Valente", 2020)
+                livro("Engenharia de Software Moderna", "Marco Tulio Valente", 2020),
+                livro("O Programador Burro", "Macelo Alexandre Bezerra Viana", 2026),
+                livro("Como derreter seu cérebro com IA", "Magnus Carlsen", 2026)
             ));
         };
     }
